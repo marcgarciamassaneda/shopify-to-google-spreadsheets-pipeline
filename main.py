@@ -36,6 +36,8 @@ def main():
                             id
                             name
                             createdAt
+                            displayFinancialStatus
+                            displayFulfillmentStatus
                             totalPriceSet {
                                 shopMoney {
                                 amount
@@ -102,7 +104,9 @@ def main():
                 'order_id': order['name'],
                 'order_createdAt': local_time.strftime("%Y-%m-%d %H:%M:%S"),
                 'order_date': local_time.strftime("%Y-%m-%d"),
-                'order_totalPrice': order['totalPriceSet']['shopMoney']['amount'],
+                'order_totalPrice': float(order['totalPriceSet']['shopMoney']['amount']),
+                'order_financial_status': order['displayFinancialStatus'],
+                'order_fulfillment_status': order['displayFulfillmentStatus'],
                 'customer_firstName': order['customer']['firstName'],
                 'customer_lastName': order['customer']['lastName'],
                 'customer_email': order['customer']['email'],
